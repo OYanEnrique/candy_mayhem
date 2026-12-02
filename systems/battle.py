@@ -14,6 +14,7 @@ class Battle:
         print(f"===== Batalha iniciada: =====")
         print(f"Uma batalha começou entre {self.player.name} e {self.enemy.name}!")
         self.player.attack[0].cooldown_remaining = 0
+        self.enemy.attack[0].cooldown_remaining = 0
 
         # escolha de ações de batalha do jogador
         while self.player.is_alive() and self.enemy.is_alive():
@@ -53,8 +54,13 @@ class Battle:
 
         print(f'===== Turno do inimigo: =====')
         print(self.enemy)
-        print(f'{self.enemy.name} atacou {self.player.name} com {self.enemy.attack[0].name} causando {self.enemy.attack[0].damage} de dano.')
-        self.player.take_damage(self.enemy.attack[0].damage)
+        if self.enemy.attack[0].is_available():
+            print(f'{self.enemy.name} atacou {self.player.name} com {self.enemy.attack[0].name} causando {self.enemy.attack[0].damage} de dano.')
+            self.player.take_damage(self.enemy.attack[0].use())
+        else:
+            self.player.take_damage(self.enemy.attack[0].use())
+            self.enemy.attack[0].reduce_cooldown()
+            
         print(self.player)
 
         if not self.player.is_alive():
