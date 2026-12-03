@@ -37,12 +37,7 @@ class Battle:
         
         print(f'===== Turno do jogador: =====')
         print(self.player)
-        if self.player.attack[0].is_available():
-            print(f'{self.player.name} atacou {self.enemy.name} com {self.player.attack[0].name} causando {self.player.attack[0].damage} de dano.')
-            self.enemy.take_damage(self.player.attack[0].use())
-        else:
-            self.enemy.take_damage(self.player.attack[0].use())
-            self.player.attack[0].reduce_cooldown()
+        self.atk_turn(self.player, self.enemy)
         
         print(self.enemy)
 
@@ -54,12 +49,7 @@ class Battle:
 
         print(f'===== Turno do inimigo: =====')
         print(self.enemy)
-        if self.enemy.attack[0].is_available():
-            print(f'{self.enemy.name} atacou {self.player.name} com {self.enemy.attack[0].name} causando {self.enemy.attack[0].damage} de dano.')
-            self.player.take_damage(self.enemy.attack[0].use())
-        else:
-            self.player.take_damage(self.enemy.attack[0].use())
-            self.enemy.attack[0].reduce_cooldown()
+        self.atk_turn(self.enemy, self.player)
             
         print(self.player)
 
@@ -73,3 +63,20 @@ class Battle:
         verifica se o jogador venceu a batalha.
         '''
         return self.enemy.hp <= 0 and self.player.hp > 0
+
+    def atk_turn(self, attacker, defender):
+        '''
+        processa o turno de ataque de um personagem.
+        '''
+        atk_is_available = attacker.attack[0].is_available()
+        
+        if atk_is_available:
+            print(f'{attacker.name} atacou {defender.name} com {attacker.attack[0].name} causando {attacker.attack[0].damage} de dano.')
+
+        defender.take_damage(attacker.attack[0].use())
+        
+        if not atk_is_available:
+            attacker.attack[0].reduce_cooldown()
+        
+        
+        
