@@ -75,7 +75,7 @@ class Battle:
             attacker.attack[0].reduce_cooldown()
 
     def is_turn(self, player, enemy):
-        print(f'===== Turno do {player.name}: =====')
+        print(f'===== Turno do {player.nickname}: =====')
         print(player)
         self.atk_turn(player, enemy)
 

@@ -18,7 +18,7 @@ def find_enemy():
     encontra um inimigo aleatório.
     '''
     if randint(0, 1) == 0:
-        return BaseCharacter("Salted Toffee", 10, [Attack("Salt Drop", 1, 1, 0)])
+        return BaseCharacter("Salted Toffee", 10, [Attack("Salt Drop", 1, 1, 0)], "enemy")
     else:
         return
 

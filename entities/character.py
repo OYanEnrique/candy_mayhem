@@ -1,10 +1,10 @@
 class BaseCharacter:
-    def __init__(self, name, hp, attack):
+    def __init__(self, name, hp, attack, nickname = "player"):
         self.name = name
         self.hp = hp
         self.max_hp = hp
         self.attack = attack
-
+        self.nickname = nickname
     def __repr__(self):
         return f"BaseCharacter(name='{self.name}', hp={self.hp}, max_hp={self.max_hp}, attack={self.attack})"
 
