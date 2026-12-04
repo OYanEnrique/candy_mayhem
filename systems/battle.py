@@ -35,9 +35,7 @@ class Battle:
         processa o turno do jogador e do inimigo.
         '''
         
-        print(f'===== Turno do jogador: =====')
-        print(self.player)
-        self.atk_turn(self.player, self.enemy)
+        self.is_turn(self.player, self.enemy)
         
         print(self.enemy)
 
@@ -47,9 +45,7 @@ class Battle:
             #self.player.attack[0].cooldown_remaining = 0
             return
 
-        print(f'===== Turno do inimigo: =====')
-        print(self.enemy)
-        self.atk_turn(self.enemy, self.player)
+        self.is_turn(self.enemy, self.player)
             
         print(self.player)
 
@@ -77,6 +73,11 @@ class Battle:
         
         if not atk_is_available:
             attacker.attack[0].reduce_cooldown()
-        
+
+    def is_turn(self, player, enemy):
+        print(f'===== Turno do {player.name}: =====')
+        print(player)
+        self.atk_turn(player, enemy)
+
         
         
