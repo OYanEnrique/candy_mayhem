@@ -13,7 +13,7 @@ class Battle:
 
         print(f"===== Batalha iniciada: =====")
         print(f"Uma batalha começou entre {self.player.name} e {self.enemy.name}!")
-        self.player.attack[0].cooldown_remaining = 0
+        
         self.enemy.attack[0].cooldown_remaining = 0
 
         # escolha de ações de batalha do jogador
@@ -26,6 +26,7 @@ class Battle:
                     
                 case '2':
                     print(f"{self.player.name} fugiu da batalha!")
+                    self.player.attack[0].cooldown_remaining = self.player.attack[0].cooldown
                     return
                 case _:
                     print("Opção inválida. Tente novamente.")
@@ -42,7 +43,7 @@ class Battle:
         if self.check_victory():
             print(f"{self.player.name} venceu a batalha!")
             # penalidade caso fuja mantem cooldown, ganhando reseta
-            #self.player.attack[0].cooldown_remaining = 0
+            self.player.attack[0].cooldown_remaining = 0
             return
 
         self.is_turn(self.enemy, self.player)
