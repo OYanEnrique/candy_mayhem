@@ -1,5 +1,5 @@
 
-from ui.menu import show_battle_menu
+from ui.menu import choose_atk_menu, show_battle_menu
 
 class Battle:
     def __init__(self, player, enemy):
@@ -22,31 +22,35 @@ class Battle:
             choice = input("Escolha uma ação (1 - Atacar, 2 - Fugir): ")
             match choice:
                 case '1':
-                    self.process_turn()
+                    # menu
+                    choose_atk_menu(self.player)
+
+                    atk_choice = int(input("Escolha um ataque: ")) -1
+                    self.process_turn(atk_choice)
                     
                 case '2':
                     print(f"{self.player.name} fugiu da batalha!")
-                    self.player.attack[0].cooldown_remaining = self.player.attack[0].cooldown
+                    self.player.attack[atk_choice].cooldown_remaining = self.player.attack[atk_choice].cooldown
                     return
                 case _:
                     print("Opção inválida. Tente novamente.")
 
-    def process_turn(self):
+    def process_turn(self, atk_choice):
         '''
         processa o turno do jogador e do inimigo.
         '''
         
-        self.is_turn(self.player, self.enemy)
+        self.is_turn(self.player, self.enemy, atk_choice)
         
         print(self.enemy)
 
         if self.check_victory():
             print(f"{self.player.name} venceu a batalha!")
             # penalidade caso fuja mantem cooldown, ganhando reseta
-            self.player.attack[0].cooldown_remaining = 0
+            self.player.attack[atk_choice].cooldown_remaining = 0
             return
 
-        self.is_turn(self.enemy, self.player)
+        self.is_turn(self.enemy, self.player, 0)
             
         print(self.player)
 
@@ -60,25 +64,27 @@ class Battle:
         verifica se o jogador venceu a batalha.
         '''
         return self.enemy.hp <= 0 and self.player.hp > 0
+    
+    def is_turn(self, player, enemy, atk_choice):
+        print(f'===== Turno do {player.nickname}: =====')
+        print(player)
+        self.atk_turn(player, enemy, atk_choice)
 
-    def atk_turn(self, attacker, defender):
+    def atk_turn(self, attacker, defender, atk_choice):
         '''
         processa o turno de ataque de um personagem.
         '''
-        atk_is_available = attacker.attack[0].is_available()
+        atk_is_available = attacker.attack[atk_choice].is_available()
         
         if atk_is_available:
-            print(f'{attacker.name} atacou {defender.name} com {attacker.attack[0].name} causando {attacker.attack[0].damage} de dano.')
+            print(f'{attacker.name} atacou {defender.name} com {attacker.attack[atk_choice].name} causando {attacker.attack[atk_choice].damage} de dano.')
 
-        defender.take_damage(attacker.attack[0].use())
+        defender.take_damage(attacker.attack[atk_choice].use())
         
         if not atk_is_available:
-            attacker.attack[0].reduce_cooldown()
+            attacker.attack[atk_choice].reduce_cooldown()
 
-    def is_turn(self, player, enemy):
-        print(f'===== Turno do {player.nickname}: =====')
-        print(player)
-        self.atk_turn(player, enemy)
+
 
         
         
