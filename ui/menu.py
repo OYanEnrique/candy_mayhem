@@ -55,3 +55,11 @@ def show_inventory(player):
     exibe o inventário do jogador.
     '''
     print(f'inventário ainda não implementado para {player.name}')
+
+def choose_atk_menu(player):
+    '''
+    exibe o menu de escolha de ataque.
+    '''
+    print("Escolha um ataque:")
+    for i, atk in enumerate(player.attack, 1):
+        print(f"{i} - {atk.name}")
