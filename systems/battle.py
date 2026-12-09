@@ -30,7 +30,8 @@ class Battle:
                     
                 case '2':
                     print(f"{self.player.name} fugiu da batalha!")
-                    self.player.attack[atk_choice].cooldown_remaining = self.player.attack[atk_choice].cooldown
+                    for atk in self.player.attack:
+                        atk.cooldown_remaining = atk.cooldown
                     return
                 case _:
                     print("Opção inválida. Tente novamente.")
