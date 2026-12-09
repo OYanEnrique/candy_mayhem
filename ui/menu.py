@@ -63,3 +63,14 @@ def choose_atk_menu(player):
     print("Escolha um ataque:")
     for i, atk in enumerate(player.attack, 1):
         print(f"{i} - {atk.name}")
+
+def show_cooldowns(player):
+    '''
+    exibe os cooldowns dos ataques do jogador.
+    '''
+    print("\nCooldowns:")
+    for atk in player.attack:
+        if atk.cooldown_remaining > 0:
+            print(f"{atk.name}: {atk.cooldown_remaining} turn(s) remaining")
+        else:
+            print(f"{atk.name}: Ready to use")
