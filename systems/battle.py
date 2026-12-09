@@ -1,5 +1,5 @@
 
-from ui.menu import choose_atk_menu, show_battle_menu
+from ui.menu import choose_atk_menu, show_battle_menu, show_cooldowns
 
 class Battle:
     def __init__(self, player, enemy):
@@ -24,6 +24,7 @@ class Battle:
                 case '1':
                     # menu
                     choose_atk_menu(self.player)
+                    show_cooldowns(self.player)
 
                     try:
                         atk_choice = int(input("Escolha um ataque: ")) -1
