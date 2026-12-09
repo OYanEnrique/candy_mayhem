@@ -25,7 +25,14 @@ class Battle:
                     # menu
                     choose_atk_menu(self.player)
 
-                    atk_choice = int(input("Escolha um ataque: ")) -1
+                    try:
+                        atk_choice = int(input("Escolha um ataque: ")) -1
+                    except ValueError:
+                        print("Opção inválida. Tente novamente.")
+                        continue
+                    if atk_choice < 0 or atk_choice >= len(self.player.attack):
+                        print("Opção de ataque inválida. Tente novamente entre as opções disponíveis.")
+                        continue
                     self.process_turn(atk_choice)
                     
                 case '2':
