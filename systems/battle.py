@@ -56,7 +56,8 @@ class Battle:
         if self.check_victory():
             print(f"{self.player.name} venceu a batalha!")
             # penalidade caso fuja mantem cooldown, ganhando reseta
-            self.player.attack[atk_choice].cooldown_remaining = 0
+            for atk in self.player.attack:
+                atk.cooldown_remaining = 0
             return
 
         self.is_turn(self.enemy, self.player, 0)
@@ -83,15 +84,19 @@ class Battle:
         '''
         processa o turno de ataque de um personagem.
         '''
+        cooldown_atks = [atk for atk in attacker.attack if atk.cooldown_remaining > 0]
+
         atk_is_available = attacker.attack[atk_choice].is_available()
         
         if atk_is_available:
             print(f'{attacker.name} atacou {defender.name} com {attacker.attack[atk_choice].name} causando {attacker.attack[atk_choice].damage} de dano.')
 
         defender.take_damage(attacker.attack[atk_choice].use())
-        
-        if not atk_is_available:
-            attacker.attack[atk_choice].reduce_cooldown()
+
+        for atk in cooldown_atks:
+            atk.reduce_cooldown()
+
+       
 
 
 

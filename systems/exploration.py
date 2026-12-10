@@ -7,7 +7,7 @@ def find_enemy():
     '''
     encontra um inimigo aleatório.
     '''
-    return BaseCharacter("Salted Toffee", 10, [Attack("Salt Drop", 1, 1, 0)], "enemy")
+    return BaseCharacter("Salted Toffee", 11, [Attack("Salt Drop", 1, 1, 0)], "enemy")
 
 def explore():
     '''
