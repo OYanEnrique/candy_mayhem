@@ -40,6 +40,7 @@ def show_status(player):
     '''
     exibe o status do jogador.
     '''
+    print("=== Status ===")
     print(f"Your Status:")
     print(player)
 

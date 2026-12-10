@@ -1,26 +1,33 @@
 from random import randint
 from entities.character import BaseCharacter
 from entities.attack import Attack
-def explore():
-    '''
-    solicita uma exploração.
-    '''
-    return find_enemy()
 
-def generate_event():
-    '''
-    gera um evento aleatório.
-    '''
-    pass
 
 def find_enemy():
     '''
     encontra um inimigo aleatório.
     '''
-    if randint(0, 1) == 0:
-        return BaseCharacter("Salted Toffee", 10, [Attack("Salt Drop", 1, 1, 0)], "enemy")
-    else:
+    return BaseCharacter("Salted Toffee", 10, [Attack("Salt Drop", 1, 1, 0)], "enemy")
+
+def explore():
+    '''
+    solicita uma exploração.
+    '''
+    if generate_event() == "nothing":
+        print("Nenhum inimigo encontrado. Continue explorando.")
         return
+    else:
+        return find_enemy()
+
+def generate_event():
+    '''
+    gera um evento aleatório.
+    '''
+    random_event = randint(0, 1)
+    if random_event == 0:
+        return "enemy"
+    else:
+        return "nothing"
 
 def find_item():
     '''

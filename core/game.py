@@ -65,5 +65,3 @@ class Game:
             print(f"Um {enemy.name} apareceu!")
             battle = Battle(self.player, enemy)
             battle.start()
-        else:
-            print("Nenhum inimigo encontrado. Continue explorando.")
