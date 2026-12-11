@@ -55,7 +55,9 @@ def show_inventory(player):
     '''
     exibe o inventário do jogador.
     '''
-    print(f'inventário ainda não implementado para {player.name}')
+    print('=== Inventory ===')
+    for i, item in enumerate(player.items, 1):
+        print(f"{i} - {item}")
 
 def choose_atk_menu(player):
     '''

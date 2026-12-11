@@ -48,6 +48,26 @@ class Game:
                 case 4:
                     print("Mostrando inventário...")
                     show_inventory(self.player)
+                    if not self.player.items:
+                        print("Inventário vazio.")
+                        continue
+                    if self.player.hp == self.player.max_hp:
+                        print("Você já está com a vida cheia. Não é necessário usar um item de cura.")
+                        continue
+                    try:
+                        item_choice = int(input("Escolha um item para usar:")) - 1
+                        if item_choice < 0 or item_choice >= len(self.player.items):
+                            print("Opção de item inválida. Tente novamente entre as opções disponíveis.")
+                            continue
+                        if 0 <= item_choice < len(self.player.items):
+                            item = self.player.items[item_choice]
+                            item.use(self.player)
+                            self.player.items.pop(item_choice)
+                        
+                    except ValueError:
+                        print("Opção inválida. Tente novamente.")
+                        continue
+
                 case 5:
                     print("Saindo do jogo...")
                     return
