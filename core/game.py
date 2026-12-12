@@ -80,7 +80,7 @@ class Game:
         solicita uma exploração.
         '''
         print("Explorando o mundo...")
-        enemy = explore()
+        enemy = explore(self.player)
         if enemy and self.player.is_alive():
             print(f"Um {enemy.name} apareceu!")
             battle = Battle(self.player, enemy)
