@@ -1,12 +1,13 @@
 class Attack:
-    def __init__(self, name, damage, cooldown, cooldown_remaining):
+    def __init__(self, name, damage, cooldown, cooldown_remaining, category='starter'):
         self.name = name
         self.damage = damage
         self.cooldown = cooldown
         self.cooldown_remaining = cooldown_remaining
+        self.category = category
 
     def __repr__(self):
-        return f"Attack(name='{self.name}', damage={self.damage}, cooldown={self.cooldown}, cooldown_remaining={self.cooldown_remaining})"
+        return f"Attack(name='{self.name}', damage={self.damage}, cooldown={self.cooldown}, cooldown_remaining={self.cooldown_remaining}, category='{self.category}')"
 
     def __str__(self):
         return f"{self.name} (Damage: {self.damage}, Cooldown: {self.cooldown}, Cooldown Remaining: {self.cooldown_remaining})"
