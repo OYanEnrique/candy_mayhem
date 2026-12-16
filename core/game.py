@@ -1,10 +1,14 @@
+from entities.attack import Attack
+from entities.character import BaseCharacter
 from ui.menu import show_menu, show_battle_menu, show_explore_menu, get_choice, show_status, show_attacks, show_inventory
 from systems.exploration import explore
 from systems.battle import Battle
 class Game:
-    def __init__(self, player, level = 1):
+    def __init__(self, player, level = 1, enemies_defeated = 0, boss_pending = False):
         self.player = player
         self.level = level
+        self.enemies_defeated = enemies_defeated
+        self.boss_pending = boss_pending
 
     def start(self):
         '''
@@ -80,8 +84,31 @@ class Game:
         solicita uma exploração.
         '''
         print("Explorando o mundo...")
-        enemy = explore(self.player)
+        if self.boss_pending:
+            enemy = BaseCharacter("Giant Chocolate Bar", 20, [Attack("Chocolate Crush", 99, 1, 0)], "boss")
+            
+        else:
+            enemy = explore(self.player)
+
         if enemy and self.player.is_alive():
             print(f"Um {enemy.name} apareceu!")
             battle = Battle(self.player, enemy)
-            battle.start()
+            result = battle.start()
+            if result == "victory":
+                if self.boss_pending:
+                    print("Você derrotou um doce muito açucarado! Parabéns!")
+                    self.boss_pending = False
+                    self.level += 1
+                    print(f"Você avançou para o nível {self.level}!")
+                else:
+                    print(f"Você derrotou o inimigo {enemy.name}!")
+                    self.enemies_defeated += 1
+                    print(f"Inimigos derrotados: {self.enemies_defeated}")
+                    if self.enemies_defeated % 5 == 0:
+                        print("O ar está ficando mais doce!")
+                        self.boss_pending = True
+            if result == "defeat":
+                print("Você foi derrotado. Fim do jogo.")
+                return
+            if result == "fled":
+                print("Você fugiu da batalha. Seus ataques estão sem açúcar!")

@@ -4,7 +4,7 @@ from core.game import Game
 
 
 def main():
-    attack_1 = Attack('Campfire Roar', 6, 2, 0)
+    attack_1 = Attack('Campfire Roar', 99, 2, 0)
     attack_2 = Attack('Marshmallow Toss', 4, 1, 0)
     player = BaseCharacter('Scorched Marshmallow', 10, [attack_1, attack_2], items=[])
     #print(player)

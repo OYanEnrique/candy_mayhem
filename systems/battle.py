@@ -40,9 +40,10 @@ class Battle:
                     print(f"{self.player.name} fugiu da batalha!")
                     for atk in self.player.attack:
                         atk.cooldown_remaining = atk.cooldown
-                    return
+                    return "fled"
                 case _:
                     print("Opção inválida. Tente novamente.")
+        return "victory" if self.player.is_alive() else "defeat"
 
     def process_turn(self, atk_choice):
         '''
@@ -66,7 +67,6 @@ class Battle:
 
         if not self.player.is_alive():
             print(f"{self.enemy.name} venceu a batalha!")
-            print('Derrota do jogador, fim do jogo.')
             return
 
     def check_victory(self):
