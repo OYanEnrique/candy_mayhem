@@ -4,13 +4,14 @@ from entities.attack import Attack
 from items.potion import Potion
 
 
-def find_enemy():
+
+def find_enemy(level):
     '''
     encontra um inimigo aleatório.
     '''
-    return BaseCharacter("Salted Toffee", 11, [Attack("Salt Drop", 1, 1, 0)], "enemy")
+    return BaseCharacter("Salted Toffee", 5*level, [Attack("Salt Drop", 1*level, 1, 0)], "enemy")
 
-def explore(player):
+def explore(player, level):
     '''
     solicita uma exploração.
     '''
@@ -41,7 +42,7 @@ def explore(player):
                 print("Opção inválida. Tente novamente.")
                 return
     else:
-        return find_enemy()
+        return find_enemy(level)
 
 def generate_event():
     '''

@@ -88,7 +88,7 @@ class Game:
             enemy = BaseCharacter("Giant Chocolate Bar", 20, [Attack("Chocolate Crush", 99, 1, 0)], "boss")
             
         else:
-            enemy = explore(self.player)
+            enemy = explore(self.player, self.level)
 
         if enemy and self.player.is_alive():
             print(f"Um {enemy.name} apareceu!")
@@ -102,13 +102,15 @@ class Game:
                     print(f"Você avançou para o nível {self.level}!")
                 else:
                     print(f"Você derrotou o inimigo {enemy.name}!")
+                    self.level += 1
+                    print(f"Você avançou para o nível {self.level}!")
                     self.enemies_defeated += 1
                     print(f"Inimigos derrotados: {self.enemies_defeated}")
-                    if self.enemies_defeated % 5 == 0:
+                    if self.enemies_defeated % 4 == 0:
                         print("O ar está ficando mais doce!")
                         self.boss_pending = True
             if result == "defeat":
                 print("Você foi derrotado. Fim do jogo.")
                 return
             if result == "fled":
-                print("Você fugiu da batalha. Seus ataques estão sem açúcar!")
+                print("Você fugiu da batalha. Seus ataques perderam o açúcar!")
