@@ -85,7 +85,7 @@ class Game:
         '''
         print("Explorando o mundo...")
         if self.boss_pending:
-            enemy = BaseCharacter("Giant Chocolate Bar", 20, [Attack("Chocolate Crush", 99, 1, 0)], "boss")
+            enemy = BaseCharacter("Giant Chocolate Bar", 20 + (self.level - 1) * 5, [Attack("Chocolate Crush", 5 + (self.level - 1) // 2, 1, 0)], "boss")
             
         else:
             enemy = explore(self.player, self.level)
