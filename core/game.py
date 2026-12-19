@@ -1,8 +1,9 @@
 from entities.attack import Attack
 from entities.character import BaseCharacter
 from ui.menu import show_menu, show_battle_menu, show_explore_menu, get_choice, show_status, show_attacks, show_inventory
-from systems.exploration import explore
+from systems.exploration import explore, boss_name
 from systems.battle import Battle
+from random import choice
 class Game:
     def __init__(self, player, level = 1, enemies_defeated = 0, boss_pending = False):
         self.player = player
@@ -85,7 +86,7 @@ class Game:
         '''
         print("Explorando o mundo...")
         if self.boss_pending:
-            enemy = BaseCharacter("Giant Chocolate Bar", 20 + (self.level - 1) * 5, [Attack("Chocolate Crush", 5 + (self.level - 1) // 2, 1, 0)], "boss")
+            enemy = BaseCharacter(boss_name(), 20 + (self.level - 1) * 5, [Attack("Chocolate Crush", 5 + (self.level - 1) // 2, 1, 0)], "boss")
             
         else:
             enemy = explore(self.player, self.level)
