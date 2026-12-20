@@ -1,7 +1,8 @@
 class Potion:
-    def __init__(self, name, amount):
+    def __init__(self, name, amount, rarity):
         self.name = name
         self.amount = amount
+        self.rarity = rarity
 
     def use(self, target):
         print(f"Current HP: {target.hp}/{target.max_hp}")

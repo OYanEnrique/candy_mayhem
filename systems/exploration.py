@@ -2,6 +2,12 @@ from random import randint, choices, choice
 from entities.character import BaseCharacter
 from entities.attack import Attack
 from items.potion import Potion
+from gacha.gacha import Gacha, Rarity
+
+common = Rarity('common', 95)
+rare = Rarity('rare', 4)
+epic = Rarity('epic', 0.9)
+mythic = Rarity('mythic', 0.1)
 
 def boss_name():
     boss_adjectives = [
@@ -262,35 +268,30 @@ def generate_event():
     '''
     gera um evento aleatório.
     '''
-    random_event = randint(0, 3)
-    if random_event == 0:
-        return "enemy"
-    elif random_event == 1:
-        return "item"
-    elif random_event == 2:
-        return "attack"
-    else:
-        return "nothing"
+    enemy_rarity = Rarity("enemy", 50)
+    item_rarity = Rarity("item", 30)
+    attack_rarity = Rarity("attack", 15)
+    nothing_rarity = Rarity("nothing", 5)
+    event_rarity = choices([enemy_rarity, item_rarity, attack_rarity, nothing_rarity], weights=[50, 30, 15, 5], k=1)[0]
+    return event_rarity.name
 
 def find_item(player):
     '''
     encontra um item aleatório.
     '''
-    choco_bar = Potion("Chocolate Bar", player.max_hp)
-    marshmallow = Potion("Marshmallow", player.max_hp//2)
-    candy = Potion("Candy", player.max_hp//4)
-    return choices([choco_bar, marshmallow, candy], weights=[1, 5, 94])[0]
+    potions_pool = [Potion("Marshmallow", player.max_hp, mythic), Potion("Candy", player.max_hp//2, rare), Potion("Caramel", player.max_hp//3, epic), Potion("Sugar crystal", player.max_hp//4, common)]
+    gacha_potions = Gacha(potions_pool)
+    return gacha_potions.pull()
     
 
 def find_attack():
     '''
     encontra um novo ataque aleatório.
     '''
-    common = choice([Attack("Sugar Rush", 2, 1, 0, 'common'), Attack("Candy Cane Strike", 3, 1, 0, 'common')])
-    rare = choice([Attack("Sticky Sugar", 4, 2, 0, 'rare'), Attack("Coffee Strike", 5, 2, 0, 'rare')])
-    epic = choice([Attack("Caramel Crush", 6, 3, 0, 'epic'), Attack("Chocolate Bomb", 7, 3, 0, 'epic')])
-    mythic = choice([Attack("Marshmallow Meteor", 8, 4, 0, 'mythic'), Attack("Chocolate Tsunami", 9, 4, 0, 'mythic')])
-
-    get_category = choices([common, rare, epic, mythic], weights=[95, 4, 0.9, 0.1])[0]
-    return get_category
+    attacks_pool = [Attack("Sugar Rush", 2, 1, 0, 'common', common), Attack("Candy Cane Strike", 3, 1, 0, 'common', common),
+               Attack("Sticky Sugar", 4, 2, 0, 'rare', rare), Attack("Coffee Strike", 5, 2, 0, 'rare', rare),
+               Attack("Caramel Crush", 6, 3, 0, 'epic', epic), Attack("Chocolate Bomb", 7, 3, 0, 'epic', epic),
+               Attack("Marshmallow Meteor", 8, 4, 0, 'mythic', mythic), Attack("Chocolate Tsunami", 9, 4, 0, 'mythic', mythic)]
+    gacha_atks = Gacha(attacks_pool)
+    return gacha_atks.pull()
     
