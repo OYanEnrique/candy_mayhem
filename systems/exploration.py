@@ -9,8 +9,7 @@ rare = Rarity('rare', 4)
 epic = Rarity('epic', 0.9)
 mythic = Rarity('mythic', 0.1)
 
-def boss_name():
-    boss_adjectives = [
+boss_adjectives = [
                 "Giant",
                 "Triple-Dipped",
                 "Double-Stuffed",
@@ -63,7 +62,7 @@ def boss_name():
                 "Grand-Batch",
             ]
     
-    boss_sweets = [
+boss_sweets = [
             "Chocolate Bar",
             "Layer Cake",
             "Wedding Cake",
@@ -115,10 +114,8 @@ def boss_name():
             "Jelly Cube",
             "Marshmallow King",
             ]
-    return f"{choice(boss_adjectives)} {choice(boss_sweets)}"
 
-def enemy_name():
-    adjectives = [
+adjectives = [
         "Salted",
         "Burnt",
         "Sticky",
@@ -171,7 +168,7 @@ def enemy_name():
         "Bite-Sized",
     ]
 
-    sweets = [
+sweets = [
         "Toffee",
         "Fudge",
         "Truffle",
@@ -223,13 +220,44 @@ def enemy_name():
         "Taffy",
         "Licorice",
     ]
+
+atk_adjectives = [
+    "Sugary", "Creamy", "Caramelized", "Chocolatey", "Fruity",
+    "Honeyed", "Buttery", "Glazed", "Crunchy", "Chewy",
+    "Sticky", "Fluffy", "Velvety", "Silky", "Crispy",
+    "Gooey", "Melty", "Candied", "Frosted", "Toasted",
+    "Golden", "Decadent", "Luscious", "Tangy", "Zesty",
+    "Minty", "Nutty", "Vanilla", "Cocoa", "Powdered",
+    "Whipped", "Syrupy", "Fudgy", "Molten", "Caramel",
+    "Sugared", "Glittery", "Jellied", "Marshmallowy", "Praline",
+    "Toffeed", "Cinnamony", "Butterscotch", "Nougatty", "Meringued",
+    "Sprinkled", "Drizzled", "Iced", "Puffy", "Sweetened"
+]
+
+
+atk_names = attacks = [
+    "Punch", "Strike", "Slam", "Smash", "Blast",
+    "Burst", "Rush", "Crash", "Slash", "Thrust",
+    "Cannon", "Beam", "Shot", "Barrage", "Volley",
+    "Whip", "Lash", "Pierce", "Jab", "Uppercut",
+    "Tornado", "Cyclone", "Tempest", "Hurricane", "Quake",
+    "Explosion", "Detonation", "Eruption", "Avalanche", "Storm",
+    "Flurry", "Frenzy", "Onslaught", "Rampage", "Impact",
+    "Crusher", "Breaker", "Shatter", "Slammer", "Launcher",
+    "Spiral", "Whirlwind", "Inferno", "Cataclysm", "Devastation",
+    "Ricochet", "Boomerang", "Pummel", "Ambush", "Overload"
+]
+
+def gen_name(adjectives, sweets):
     return f"{choice(adjectives)} {choice(sweets)}"
 
-def find_enemy(level, enemy_name):
+def find_enemy(enemy_name, multiplier_hp, multiplier_damage, atk_name):
     '''
     encontra um inimigo aleatório.
     '''
-    return BaseCharacter(enemy_name, 5+2 *(level-1), [Attack("Salt Drop", 1+(level - 1) // 2, 1, 0)], "enemy")
+    return BaseCharacter(enemy_name, multiplier_hp, [Attack(atk_name, multiplier_damage, 1, 0)], "enemy")
+
+    #return BaseCharacter(enemy_name, 5+2 *(level-1), [Attack("Salt Drop", 1+(level - 1) // 2, 1, 0)], "enemy")
 
 def explore(player, level):
     '''
@@ -262,7 +290,7 @@ def explore(player, level):
                 print("Opção inválida. Tente novamente.")
                 return
     else:
-        return find_enemy(level, enemy_name())
+        return find_enemy(gen_name(adjectives, sweets), 5+2 *(level-1), 1+(level - 1) // 2, gen_name(atk_adjectives, atk_names))
 
 def generate_event():
     '''
