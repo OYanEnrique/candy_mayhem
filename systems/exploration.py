@@ -251,12 +251,11 @@ atk_names = attacks = [
 def gen_name(adjectives, sweets):
     return f"{choice(adjectives)} {choice(sweets)}"
 
-def find_enemy(enemy_name, multiplier_hp, multiplier_damage, atk_name):
+def find_enemy(enemy_name, multiplier_hp, multiplier_damage, atk_name, sugar):
     '''
     encontra um inimigo aleatório.
     '''
-    return BaseCharacter(enemy_name, multiplier_hp, [Attack(atk_name, multiplier_damage, 1, 0)], "enemy")
-
+    return BaseCharacter(enemy_name, multiplier_hp, [Attack(atk_name, multiplier_damage, 1, 0)], "enemy", sugar=sugar)
     #return BaseCharacter(enemy_name, 5+2 *(level-1), [Attack("Salt Drop", 1+(level - 1) // 2, 1, 0)], "enemy")
 
 def explore(player, level):
@@ -273,24 +272,9 @@ def explore(player, level):
         print(f"Você encontrou o item {item.name}!")
         return
     elif event == "attack":
-        attack = find_attack()
-        substitute_attack = input(f"Você encontrou o ataque {attack}, da raridade {attack.category}! Deseja substituir um ataque existente? (s/n): ")
-        if substitute_attack.lower() == 's':
-            print("Ataques atuais:")
-            for i, atk in enumerate(player.attack, 1):
-                print(f"{i}. {atk.name} (Dano: {atk.damage}, Cooldown: {atk.cooldown})")
-            try:
-                atk_choice = int(input("Escolha um ataque para substituir (1-2): ")) - 1
-                if atk_choice < 0 or atk_choice >= len(player.attack):
-                    print("Opção de ataque inválida. Tente novamente entre as opções disponíveis.")
-                    return
-                print(f"Você substituiu o ataque {player.attack[atk_choice].name} pelo ataque {attack.name}!")
-                player.attack[atk_choice] = attack
-            except ValueError:
-                print("Opção inválida. Tente novamente.")
-                return
+        choose_atk(player)
     else:
-        return find_enemy(gen_name(adjectives, sweets), 5+2 *(level-1), 1+(level - 1) // 2, gen_name(atk_adjectives, atk_names))
+        return find_enemy(gen_name(adjectives, sweets), 5+2 *(level-1), 1+(level - 1) // 2, gen_name(atk_adjectives, atk_names), sugar=randint(1, 3))
 
 def generate_event():
     '''
@@ -319,7 +303,45 @@ def find_attack():
     attacks_pool = [Attack("Sugar Rush", 2, 1, 0, 'common', common), Attack("Candy Cane Strike", 3, 1, 0, 'common', common),
                Attack("Sticky Sugar", 4, 2, 0, 'rare', rare), Attack("Coffee Strike", 5, 2, 0, 'rare', rare),
                Attack("Caramel Crush", 6, 3, 0, 'epic', epic), Attack("Chocolate Bomb", 7, 3, 0, 'epic', epic),
-               Attack("Marshmallow Meteor", 8, 4, 0, 'mythic', mythic), Attack("Chocolate Tsunami", 9, 4, 0, 'mythic', mythic)]
+               Attack("Marshmallow Meteor", 8, 1, 0, 'mythic', mythic), Attack("Chocolate Tsunami", 9, 1, 0, 'mythic', mythic)]
     gacha_atks = Gacha(attacks_pool)
     return gacha_atks.pull()
-    
+
+def choose_atk(player):
+        attack = find_attack()
+        substitute_attack = input(f"Você encontrou o ataque {attack}, da raridade {attack.category}! Deseja substituir um ataque existente? (s/n): ")
+        if substitute_attack.lower() == 's':
+            print("Ataques atuais:")
+            for i, atk in enumerate(player.attack, 1):
+                print(f"{i}. {atk.name} (Dano: {atk.damage}, Cooldown: {atk.cooldown})")
+            try:
+                atk_choice = int(input("Escolha um ataque para substituir (1-2): ")) - 1
+                if atk_choice < 0 or atk_choice >= len(player.attack):
+                    print("Opção de ataque inválida. Tente novamente entre as opções disponíveis.")
+                    return
+                print(f"Você substituiu o ataque {player.attack[atk_choice].name} pelo ataque {attack.name}!")
+                player.attack[atk_choice] = attack
+            except ValueError:
+                print("Opção inválida. Tente novamente.")
+                return
+
+def sugar_pull(player):
+    print("===== Confeitaria =====")
+    print(f"Você tem {player.sugar} de açúcar\n(açúcar é obtido ao derrotar inimigos).")
+    if player.sugar > 0:
+        try:
+            decision = input("Você deseja gastar 1 de açúcar para puxar um ataque aleatório? (s/n): ")
+            if decision.lower() == 's':
+                player.sugar -= 1
+                print(f"Você gastou 1 de açúcar. Açúcar restante: {player.sugar}")
+                choose_atk(player)
+                return
+            else:
+                print("Você decidiu não gastar açúcar.")
+                return
+        except ValueError:
+            print("Opção inválida. Tente novamente.")
+            return
+    else:
+        print("Você não tem açúcar suficiente para puxar um ataque.")
+        return

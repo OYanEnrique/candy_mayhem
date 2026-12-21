@@ -24,7 +24,8 @@ def show_explore_menu():
     print("2. Show Status")
     print("3. Show Attacks")
     print("4. Show Inventory")
-    print("5. Exit")
+    print("5. Candy Shop")
+    print("6. Exit")
 
 def get_choice():
     '''

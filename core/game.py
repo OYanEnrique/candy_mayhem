@@ -1,9 +1,9 @@
 from entities.attack import Attack
 from entities.character import BaseCharacter
 from ui.menu import show_menu, show_battle_menu, show_explore_menu, get_choice, show_status, show_attacks, show_inventory
-from systems.exploration import explore, find_enemy, boss_adjectives, boss_sweets, gen_name, atk_adjectives, atk_names
+from systems.exploration import explore, find_enemy, boss_adjectives, boss_sweets, gen_name, atk_adjectives, atk_names, sugar_pull
 from systems.battle import Battle
-from random import choice
+from random import choice, randint
 class Game:
     def __init__(self, player, level = 1, enemies_defeated = 0, boss_pending = False):
         self.player = player
@@ -74,6 +74,8 @@ class Game:
                         continue
 
                 case 5:
+                    sugar_pull(self.player)
+                case 6:
                     print("Saindo do jogo...")
                     return
                 case _:
@@ -85,9 +87,11 @@ class Game:
         solicita uma exploração.
         '''
         print("Explorando o mundo...")
+        boss_name = gen_name(boss_adjectives, boss_sweets)
         if self.boss_pending:
             #enemy = BaseCharacter(boss_name(), 20 + (self.level - 1) * 5, [Attack("Chocolate Crush", 5 + (self.level - 1) // 2, 1, 0)], "boss")
-            enemy = find_enemy(gen_name(boss_adjectives, boss_sweets), self.level + (self.level - 1) * 2, 5 + (self.level - 1) // 2, gen_name(atk_adjectives, atk_names))
+            print(f"Um doce muito açucarado saiu da confeitaria! É o {boss_name}!")
+            enemy = find_enemy(boss_name, self.level + (self.level - 1) * 2, 5 + (self.level - 1) // 2, gen_name(atk_adjectives, atk_names), sugar = randint(3, 5))
         else:
             enemy = explore(self.player, self.level)
 

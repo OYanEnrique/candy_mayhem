@@ -56,6 +56,8 @@ class Battle:
 
         if self.check_victory():
             print(f"{self.player.name} venceu a batalha!")
+            self.player.add_sugar(self.enemy.sugar)
+            self.player.level_up()
             # penalidade caso fuja mantem cooldown, ganhando reseta
             for atk in self.player.attack:
                 atk.cooldown_remaining = 0
