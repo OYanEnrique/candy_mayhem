@@ -13,11 +13,15 @@ class Battle:
 
         print(f"===== Batalha iniciada: =====")
         print(f"Uma batalha começou entre {self.player.name} e {self.enemy.name}!")
+        print(self.player.hp_bar())
+        print('======== vs ========')
+        print(self.enemy.hp_bar())
         
         self.enemy.attack[0].cooldown_remaining = 0
 
         # escolha de ações de batalha do jogador
         while self.player.is_alive() and self.enemy.is_alive():
+            
             show_battle_menu()
             choice = input("Escolha uma ação (1 - Atacar, 2 - Fugir): ")
             match choice:
@@ -52,7 +56,7 @@ class Battle:
         
         self.is_turn(self.player, self.enemy, atk_choice)
         
-        print(self.enemy)
+        #print(self.enemy)
 
         if self.check_victory():
             print(f"{self.player.name} venceu a batalha!")
@@ -65,7 +69,7 @@ class Battle:
 
         self.is_turn(self.enemy, self.player, 0)
             
-        print(self.player)
+        #print(self.player)
 
         if not self.player.is_alive():
             print(f"{self.enemy.name} venceu a batalha!")
@@ -79,7 +83,6 @@ class Battle:
     
     def is_turn(self, player, enemy, atk_choice):
         print(f'===== Turno do {player.nickname}: =====')
-        print(player)
         self.atk_turn(player, enemy, atk_choice)
 
     def atk_turn(self, attacker, defender, atk_choice):
@@ -92,8 +95,8 @@ class Battle:
         
         if atk_is_available:
             print(f'{attacker.name} atacou {defender.name} com {attacker.attack[atk_choice].name} causando {attacker.attack[atk_choice].damage} de dano.')
-
         defender.take_damage(attacker.attack[atk_choice].use())
+        print(defender.hp_bar())
 
         for atk in cooldown_atks:
             atk.reduce_cooldown()

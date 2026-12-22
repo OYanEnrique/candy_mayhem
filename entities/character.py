@@ -11,7 +11,7 @@ class BaseCharacter:
         return f"BaseCharacter(name='{self.name}', hp={self.hp}, max_hp={self.max_hp}, attack={self.attack})"
 
     def __str__(self):
-        return f"{self.name} (HP: {self.hp}/{self.max_hp})"
+        return f"{self.name}"
 
     def take_damage(self, damage):
         self.hp -= damage
@@ -32,4 +32,22 @@ class BaseCharacter:
 
     def level_up(self):
         self.max_hp += 1
+        if self.hp == self.max_hp - 1:
+            self.hp = self.max_hp
+        else:
+            self.hp += 1
         print(f"{self.name} subiu de nível! Vida máxima aumentada para {self.max_hp}.")
+
+    def hp_bar(self):
+        percentage = self.hp / self.max_hp
+        if percentage > 0.60:
+            color = "\033[92m"  # Verde
+        elif percentage > 0.30:
+            color = "\033[93m"  # Amarelo
+        else:
+            color = "\033[91m"  # Vermelho
+
+        filled_bar = int(percentage * 20)
+        empty_bar = 20 - filled_bar
+        print(f'\033[1m{"\033[92m" if self.nickname == "player" else "\033[91m"}{self.name}\033[0m')
+        return f"{color}{'█' * filled_bar}{'░' * empty_bar}\033[0m {self.hp}/{self.max_hp} HP"

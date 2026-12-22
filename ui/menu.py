@@ -43,7 +43,6 @@ def show_status(player):
     '''
     print("=== Status ===")
     print(f"Your Status:")
-    print(player)
 
 def show_attacks(player):
     '''

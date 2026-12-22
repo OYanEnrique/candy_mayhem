@@ -47,6 +47,7 @@ class Game:
                 case 2:
                     print("Mostrando status...")
                     show_status(self.player)
+                    print(self.player.hp_bar())
                 case 3:
                     print("Mostrando ataques...")
                     show_attacks(self.player)
