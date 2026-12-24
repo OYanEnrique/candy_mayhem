@@ -9,6 +9,48 @@ rare = Rarity('rare', 4)
 epic = Rarity('epic', 0.9)
 mythic = Rarity('mythic', 0.1)
 
+boss_pool = [BaseCharacter('Jawbreaking Gobstopper', 22, [Attack("Jawbreaker Crush", 4, 2, 0)], nickname = "enemy", items = None, sugar = randint(4, 5), enemy_type = 'Boss', rarity = common), 
+            BaseCharacter("Boiling-Caramel Chocolate Fountain", 22, [Attack("Caramel Inferno", 5, 2, 0)], nickname = "enemy", items = None, sugar = randint(4, 5), enemy_type = 'Boss', rarity = common),
+            BaseCharacter("Extra-Dark Chocolate Bar", 22, [Attack("Chocolate Cataclysm", 6, 2, 0)], nickname = "enemy", items = None, sugar = randint(5, 6), enemy_type = 'Boss', rarity = rare),
+            BaseCharacter("Sugar-Crusted Cotton Candy Cloud", 22, [Attack("Sugar Avalanche", 7, 2, 0)], nickname = "enemy", items = None, sugar = randint(5, 6), enemy_type = 'Boss', rarity = rare),
+            BaseCharacter("Espresso-Infused Tiramisu", 22, [Attack("Tiramisu Impact", 8, 2, 0)], nickname = "enemy", items = None, sugar = randint(6, 8), enemy_type = 'Boss', rarity = epic),
+
+            BaseCharacter("Overstuffed Matcha Daifuku", 23, [Attack("Matcha Explosion", 9, 1, 0)], nickname = "enemy", items = None, sugar = 10, enemy_type = 'Boss', rarity = mythic)
+             ]
+
+enemy_pool = [
+            BaseCharacter("Bitter Truffle", 6, [Attack("Truffle Bomb", 1, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+            BaseCharacter("Melted Chocolate", 8, [Attack("Chocolate Splash", 1, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+            BaseCharacter("Salted Caramel", 10, [Attack("Salted Caramel Shot", 2, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+            BaseCharacter("Burnt Toffee", 12, [Attack("Toffee Scorch", 2, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+
+            BaseCharacter("Sticky Taffy", 12, [Attack("Taffy Trap", 3, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+            BaseCharacter("Crunchy Brittle", 12, [Attack("Brittle Smash", 3, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+            BaseCharacter("Sour Gummy", 12, [Attack("Sour Burst", 3, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+            BaseCharacter("Crushed Bonbon", 12, [Attack("Bonbon Barrage", 3, 1, 0)], nickname = "enemy", items = None, sugar = randint(1, 2), enemy_type = 'Enemy', rarity = common),
+
+            BaseCharacter("Frosted Cupcake", 12, [Attack("Frosting Blast", 4, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+            BaseCharacter("Glazed Donut", 12, [Attack("Glaze Strike", 4, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+            BaseCharacter("Caramelized Apple Tart", 12, [Attack("Caramel Flare", 4, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+            BaseCharacter("Spiced Ginger Cookie", 12, [Attack("Spice Storm", 4, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+
+            BaseCharacter("Rotten Jelly", 12, [Attack("Jelly Ooze", 5, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+            BaseCharacter("Moldy Muffin", 12, [Attack("Mold Cloud", 5, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+            BaseCharacter("Stale Biscuit", 12, [Attack("Biscuit Barrage", 5, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+            BaseCharacter("Soggy Wafer", 12, [Attack("Wafer Flood", 5, 2, 0)], nickname = "enemy", items = None, sugar = randint(2, 3), enemy_type = 'Enemy', rarity = rare),
+
+            BaseCharacter("Charred Marshmallow", 12, [Attack("Marshmallow Torch", 4, 1, 0)], nickname = "enemy", items = None, sugar = randint(3, 5), enemy_type = 'Enemy', rarity = epic),
+            BaseCharacter("Crispy Churro", 12, [Attack("Cinnamon Crunch", 4, 1, 0)], nickname = "enemy", items = None, sugar = randint(3, 5), enemy_type = 'Enemy', rarity = epic),
+            BaseCharacter("Gooey Brownie", 12, [Attack("Brownie Sludge", 5, 1, 0)], nickname = "enemy", items = None, sugar = randint(3, 5), enemy_type = 'Enemy', rarity = epic),
+            BaseCharacter("Tart Lemon Sorbet", 12, [Attack("Citrus Blast", 5, 1, 0)], nickname = "enemy", items = None, sugar = randint(3, 5), enemy_type = 'Enemy', rarity = epic),
+
+            BaseCharacter("Hard-Crack Caramel Apple", 13, [Attack("Candy Shatter", 6, 1, 0)], nickname = "enemy", items = None, sugar = 10, enemy_type = 'Enemy', rarity = mythic),
+
+
+
+    
+]
+
 boss_adjectives = [
                 "Giant",
                 "Triple-Dipped",
@@ -274,7 +316,7 @@ def explore(player, level):
     elif event == "attack":
         choose_atk(player)
     else:
-        return find_enemy(gen_name(adjectives, sweets), 5+2 *(level-1), 1+(level - 1) // 2, gen_name(atk_adjectives, atk_names), sugar=randint(1, 3))
+        return gacha_enemy(enemy_pool, level)
 
 def generate_event():
     '''
@@ -291,7 +333,31 @@ def find_item(player):
     '''
     encontra um item aleatório.
     '''
-    potions_pool = [Potion("Marshmallow", player.max_hp, mythic), Potion("Candy", player.max_hp//2, rare), Potion("Caramel", player.max_hp//3, epic), Potion("Sugar crystal", player.max_hp//4, common)]
+    potions_pool = [Potion("Ambrosia of the Sugar Gods", player.max_hp, mythic), 
+                    Potion("Eternal Dulce de Leche", player.max_hp, mythic), 
+                    Potion("Celestial Baklava Elixir", player.max_hp, mythic), 
+                    Potion("Divine Honeycake Nectar", player.max_hp, mythic), 
+                    Potion("Philosopher's Bonbon", player.max_hp, mythic), 
+                    
+                    Potion("Black Forest Elixir", player.max_hp//2, epic), 
+                    Potion("Pistachio Nectar", player.max_hp//2, epic),
+                    Potion("Velvet Truffle Essence", player.max_hp//2, epic),
+                    Potion("Golden Baklava Brew", player.max_hp//2, epic),
+                    Potion("Raspberry Soufflé Tonic", player.max_hp//2, epic),
+
+                    Potion("Praline Elixir", player.max_hp//3, rare),
+                    Potion("Butterscotch Tonic", player.max_hp//3, rare),
+                    Potion("Macaron Essence", player.max_hp//3, rare),
+                    Potion("Rock Candy Brew", player.max_hp//3, rare),
+                    Potion("Honeycomb Draught", player.max_hp//3, rare),
+
+                    Potion("Jellybean Tonic", player.max_hp//4, common),
+                    Potion("Gumdrop Elixir", player.max_hp//4, common),
+                    Potion("Marzipan Brew", player.max_hp//4, common),
+                    Potion("Lemon Drop Potion", player.max_hp//4, common),
+                    Potion("Sugarcube Draught", player.max_hp//4, common),]
+    
+    
     gacha_potions = Gacha(potions_pool)
     return gacha_potions.pull()
     
@@ -306,6 +372,19 @@ def find_attack():
                Attack("Marshmallow Meteor", 8, 1, 0, 'mythic', mythic), Attack("Chocolate Tsunami", 9, 1, 0, 'mythic', mythic)]
     gacha_atks = Gacha(attacks_pool)
     return gacha_atks.pull()
+
+def gacha_enemy(pool, level):
+    gacha_enemy = Gacha(pool)
+    enemy = gacha_enemy.pull()
+    if enemy.enemy_type == 'Boss':
+        enemy.max_hp += 2 * (level - 5)
+        enemy.hp = enemy.max_hp
+        enemy.attack[0].damage += int(0.20 * (level - 5))
+    else:
+        enemy.max_hp += (level - 1)
+        enemy.hp = enemy.max_hp
+        enemy.attack[0].damage += int(0.15 * (level - 1))
+    return enemy
 
 def choose_atk(player):
         attack = find_attack()

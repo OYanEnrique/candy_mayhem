@@ -1,7 +1,7 @@
 from entities.attack import Attack
 from entities.character import BaseCharacter
 from ui.menu import show_menu, show_battle_menu, show_explore_menu, get_choice, show_status, show_attacks, show_inventory
-from systems.exploration import explore, find_enemy, boss_adjectives, boss_sweets, gen_name, atk_adjectives, atk_names, sugar_pull
+from systems.exploration import explore, find_enemy, boss_adjectives, boss_sweets, gacha_enemy, gen_name, atk_adjectives, atk_names, sugar_pull, boss_pool, enemy_pool
 from systems.battle import Battle
 from random import choice, randint
 class Game:
@@ -88,11 +88,13 @@ class Game:
         solicita uma exploração.
         '''
         print("Explorando o mundo...")
-        boss_name = gen_name(boss_adjectives, boss_sweets)
+        #boss_name = gen_name(boss_adjectives, boss_sweets)
         if self.boss_pending:
             #enemy = BaseCharacter(boss_name(), 20 + (self.level - 1) * 5, [Attack("Chocolate Crush", 5 + (self.level - 1) // 2, 1, 0)], "boss")
-            print(f"Um doce muito açucarado saiu da confeitaria! É o {boss_name}!")
-            enemy = find_enemy(boss_name, self.level + (self.level - 1) * 2, 5 + (self.level - 1) // 2, gen_name(atk_adjectives, atk_names), sugar = randint(3, 5))
+            enemy = gacha_enemy(boss_pool, self.level)
+            print(f"Um doce muito açucarado saiu da confeitaria! É o {enemy.name}!")
+            #enemy = find_enemy(boss_name, self.level + (self.level - 1) * 2, 5 + (self.level - 1) // 2, gen_name(atk_adjectives, atk_names), sugar = randint(3, 5))
+            
         else:
             enemy = explore(self.player, self.level)
 
@@ -101,6 +103,10 @@ class Game:
             battle = Battle(self.player, enemy)
             result = battle.start()
             if result == "victory":
+                if enemy in boss_pool:
+                    boss_pool.remove(enemy)
+                elif enemy in enemy_pool:
+                    enemy_pool.remove(enemy)
                 if self.boss_pending:
                     print("Você derrotou um doce muito açucarado! Parabéns!")
                     self.boss_pending = False

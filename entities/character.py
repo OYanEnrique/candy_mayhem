@@ -1,5 +1,5 @@
 class BaseCharacter:
-    def __init__(self, name, hp, attack, nickname = "player", items = None, sugar = 0):
+    def __init__(self, name, hp, attack, nickname = "player", items = None, sugar = 0, enemy_type = None, rarity = None):
         self.name = name
         self.hp = hp
         self.max_hp = hp
@@ -7,6 +7,9 @@ class BaseCharacter:
         self.nickname = nickname
         self.sugar = sugar
         self.items = items if items is not None else []
+        self.enemy_type = enemy_type
+        self.rarity = rarity
+
     def __repr__(self):
         return f"BaseCharacter(name='{self.name}', hp={self.hp}, max_hp={self.max_hp}, attack={self.attack})"
 
