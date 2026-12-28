@@ -1,8 +1,7 @@
 from entities.character import BaseCharacter
 from entities.attack import Attack
-from random import randint
+from random import randint, choice
 from systems.rarity import common, rare, epic, mythic
-#from systems.exploration import find_attack
 
 
 
@@ -13,7 +12,13 @@ boss_pool = [BaseCharacter('Jawbreaking Gobstopper', 22, [Attack("Jawbreaker Cru
             BaseCharacter("Espresso-Infused Tiramisu", 22, [Attack("Tiramisu Impact", 8, 2, 0)], nickname = "enemy", items = None, sugar = randint(6, 8), enemy_type = 'Boss', rarity = epic),
 
             BaseCharacter("Overstuffed Matcha Daifuku", 23, [Attack("Matcha Explosion", 9, 1, 0)], nickname = "enemy", items = None, sugar = 10, enemy_type = 'Boss', rarity = mythic),
-            #BaseCharacter("Grand-Batch Croquembouche", 23, [find_attack()], nickname = "enemy", items = None, sugar = 10, enemy_type = 'Boss', rarity = mythic)
+            BaseCharacter("Grand-Batch Croquembouche", 23, 
+            [choice([
+               Attack("Caramel Crush", 6, 3, 0), 
+               Attack("Chocolate Bomb", 7, 3, 0),
+               Attack("Marshmallow Meteor", 8, 1, 0), 
+               Attack("Chocolate Tsunami", 9, 1, 0)])], 
+               nickname = "enemy", items = None, sugar = 10, enemy_type = 'Boss', rarity = mythic)
 
              ]
 
@@ -44,7 +49,7 @@ enemy_pool = [
             BaseCharacter("Tart Lemon Sorbet", 12, [Attack("Citrus Blast", 5, 1, 0)], nickname = "enemy", items = None, sugar = randint(3, 5), enemy_type = 'Enemy', rarity = epic),
 
             BaseCharacter("Hard-Crack Caramel Apple", 13, [Attack("Candy Shatter", 6, 1, 0)], nickname = "enemy", items = None, sugar = 10, enemy_type = 'Enemy', rarity = mythic),
-            #BaseCharacter("Stacked Petit Fours", 13, [find_attack()], nickname = "enemy", items = None, sugar = 10, enemy_type = 'Enemy', rarity = mythic),
+            BaseCharacter("Stacked Petit Fours", 13, [choice([Attack("Fruit Tart", 5, 1, 0), Attack("Pastry Delight", 6, 2, 0), Attack("Tart Spin", 5, 1, 0)])], nickname = "enemy", items = None, sugar = 10, enemy_type = 'Enemy', rarity = mythic),
 
 
 
