@@ -4,6 +4,8 @@ from ui.menu import show_menu, show_battle_menu, show_explore_menu, get_choice, 
 from systems.exploration import explore, find_enemy, boss_adjectives, boss_sweets, gacha_enemy, gen_name, atk_adjectives, atk_names, sugar_pull, boss_pool, enemy_pool
 from systems.battle import Battle
 from random import choice, randint
+from core.save_manager import load_game, save_game
+
 class Game:
     def __init__(self, player, level = 1, enemies_defeated = 0, boss_pending = False):
         self.player = player
@@ -25,8 +27,22 @@ class Game:
                     self.running()
                     return
                 case 2:
-                    print("Carregando jogo...")
-                    pass
+                        print("Carregar jogo...")
+                        saved_game = load_game()
+                        if saved_game is None:
+                            print("Nenhum save encontrado.")
+                            continue
+
+                        (
+                            self.player,
+                            self.level,
+                            self.enemies_defeated,
+                            self.boss_pending,
+                        ) = saved_game
+
+                        print("Jogo carregado!")
+                        self.running()
+                        return
                 case 3:
                     print("Saindo do jogo...")
                     return
@@ -77,6 +93,9 @@ class Game:
                 case 5:
                     sugar_pull(self.player)
                 case 6:
+                    save_game(self)
+                    print("Jogo salvo com sucesso!")
+                case 7:
                     print("Saindo do jogo...")
                     return
                 case _:
